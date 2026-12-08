@@ -1,0 +1,13 @@
+﻿X= 120 X0= 2 N=  60  coef (g, g^2, g^3) = (5202, 456, 8) = (6 G1, 12 G2, G3)  Goldbach ord.= 12  desdobramento/g=0.73114 >= cota 0.00953
+X= 120 X0= 3 N=  60  coef (g, g^2, g^3) = (3648, 360, 8) = (6 G1, 12 G2, G3)  Goldbach ord.= 12  desdobramento/g=0.94688 >= cota 0.01126
+X= 200 X0= 3 N=  98  coef (g, g^2, g^3) = (2574, 168, 8) = (6 G1, 12 G2, G3)  Goldbach ord.=  6  desdobramento/g=0.48710 >= cota 0.00251
+X= 150 X0= 7 N= 150  coef (g, g^2, g^3) = (4908, 0, 2) = (6 G1, 12 G2, G3)  Goldbach ord.= 24  desdobramento/g=1.01415 >= cota 0.02398
+X=  90 X0= 3 N=  61  coef (g, g^2, g^3) = (0, 0, 0) = (6 G1, 12 G2, G3)  Goldbach ord.=  0  desdobramento/g=0.00000 >= cota 0.00000
+X= 300 X0= 3 N= 128  coef (g, g^2, g^3) = (5664, 228, 8) = (6 G1, 12 G2, G3)  Goldbach ord.=  6  desdobramento/g=0.41935 >= cota 0.00237
+X=  60 X0= 2 N=  96  coef (g, g^2, g^3) = (2334, 0, 2) = (6 G1, 12 G2, G3)  Goldbach ord.=  4  desdobramento/g=0.18528 >= cota 0.00276
+X= 250 X0= 7 N= 210  coef (g, g^2, g^3) = (8826, 0, 2) = (6 G1, 12 G2, G3)  Goldbach ord.= 38  desdobramento/g=0.73252 >= cota 0.02334
+X= 180 X0= 5 N=  74  coef (g, g^2, g^3) = (1134, 12, 8) = (6 G1, 12 G2, G3)  Goldbach ord.=  7  desdobramento/g=0.26260 >= cota 0.00620
+X= 400 X0= 7 N= 256  coef (g, g^2, g^3) = (4236, 0, 8) = (6 G1, 12 G2, G3)  Goldbach ord.= 14  desdobramento/g=0.12767 >= cota 0.00566
+X=  64 X0= 2 N= 100  coef (g, g^2, g^3) = (2124, 0, 2) = (6 G1, 12 G2, G3)  Goldbach ord.=  4  desdobramento/g=0.15827 >= cota 0.00092
+X= 330 X0=11 N= 220  coef (g, g^2, g^3) = (4950, 0, 8) = (6 G1, 12 G2, G3)  Goldbach ord.= 18  desdobramento/g=0.26273 >= cota 0.00857
+TODOS OS 12 CASOS CONFEREM (T1 a T5)

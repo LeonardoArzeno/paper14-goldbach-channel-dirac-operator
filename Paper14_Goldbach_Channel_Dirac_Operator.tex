@@ -1,0 +1,332 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[margin=2.3cm]{geometry}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Dm}{\mathcal{D}_{\mathrm{mult}}}
+\newcommand{\Tr}{\operatorname{Tr}}
+
+\title{\textbf{The Goldbach Channel of the Discrete Twin-Prime Dirac Operator: Sign Conjugation, a Twisted Cubic Trace, and Perron--Frobenius Amplification up to $10^{12}$}}
+
+\author{Leonardo Arzeno\thanks{ORCID: \texttt{0009-0006-0536-4673}. Verification and reproducibility scripts (\texttt{canal\_goldbach\_teoremas.py}, \texttt{canal\_goldbach\_pf.py}, \texttt{dirac\_pf\_goldbach.py}, \texttt{dirac\_conjugacao\_goldbach.py}, \texttt{dirac\_pf\_grande.py}, \texttt{dirac\_pf\_crivo.cpp}, \texttt{fig\_paper14\_canal\_goldbach.py}) accompany this preprint. The statements of this note are not formalized in Lean.}}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The discrete twin-prime Dirac operator $\mathcal{D}(g) = \Dm + g\,T_2$ of~\cite{ArzenoP7} acts on $\ell^2(\{1,\dots,X\})$ and couples multiplication by primes $p \ge X_0$ to the shift $n \leftrightarrow n+2$. We extend it to the nonzero integers $|n| \le X$ and replace the shift by $2$ with the shift $T_N$ by an integer $N$. The sign conjugation $C : n \mapsto -n$ commutes with the extended operator. The edges of $T_N$ between integers of the same sign join numbers that differ by $N$; its edges between $+a$ and $-b$ exist exactly when $a + b = N$. Prime pairs of gap $N$ and Goldbach representations of $N$ are therefore two channels of one operator, and on the $C$-even and $C$-odd sectors the additive part is the shift plus or minus the reflection $n \leftrightarrow N - n$.
+\begin{enumerate}
+  \item \emph{Twisted cubic trace.} For all $X$, $X_0$, $N$, all weights and all $g$, $\Tr(C\,\mathcal{D}_N(g)^3) = 6g\,G_1 + 12g^2\,G_2 + g^3\,G_3$ with explicit $G_1, G_2, G_3$. The coefficient $G_1$ contains the weighted Goldbach sum $\sum_{p+q=N} w_p w_q$, the Goldbach sums of the quotients $N/m$, terms with $N/i - 1 = pq$, and one diagonal term. Unlike the twin case, no choice of $X_0$ removes the extra terms. Restricted to the star at $\pm 1$, the linear coefficient is exactly $6\sum_{p+q=N} w_p w_q$; this restates the Goldbach convolution and has no analytic content.
+  \item \emph{Splitting of the Perron--Frobenius level.} On the extended space the top eigenvalue of $\Dm$ is double, and $T_N$ splits it at first order by $2g\,\langle\psi, R_N\psi\rangle$, where $\psi$ is the Perron--Frobenius vector and $R_N$ the reflection. For unit weights, $\langle\psi, R_N\psi\rangle \ge (a/E_{\max})^2\, r(N)$, with $a = \psi(1)$ and $r(N)$ the number of ordered representations of $N$ as a sum of two primes in $[X_0, X]$.
+  \item \emph{Numerical results} ($X = N$, $X_0 = 7$, unit weights). The per-pair amplification of prime pairs over semiprime pairs has the same size in the Goldbach channel as in the twin channel: the normalized ratio $c(N)$ rises from $0.2038$ at $N = 16\,000$ to $0.235436$ at $N = 10^{12}$ (twin channel: $0.235425$). It depends on the prime factors of $N$: $c = 0.2395$ for the primorial $N = 31\#$. The pair counts agree with OEIS A065577 up to $10^{12}$. The Perron--Frobenius mode carries $E_{\max}^2\langle\psi, R_N^{\mathrm{diag}}\psi\rangle = \#\{\text{Goldbach pairs of } N\} + \varepsilon$ with $0.5 < \varepsilon < 2.4$ for every tested $N \le 10^8$.
+\end{enumerate}
+The identities are elementary and were checked in exact integer arithmetic. Nothing here bears on the truth of the Goldbach conjecture.
+\end{abstract}
+
+\section{Introduction and Results}
+
+The twin-prime problem asks for primes with $q - p = 2$, the binary Goldbach problem for primes with $p + q = N$. Hardy and Littlewood treated both by one method~\cite{HardyLittlewood1923}: with $S(\alpha) = \sum_{p} e(p\alpha)$, differences are read from $|S(\alpha)|^2 = S(\alpha)\overline{S(\alpha)}$ and sums from $S(\alpha)^2$. The passage from one problem to the other is the conjugation of one factor, that is, the map $p \mapsto -p$ on one of the two primes. Sieve methods likewise treat the sequences $p + 2$ and $N - p$ together~\cite{Chen1973,LiLiu2026}.
+
+This note carries that conjugation to the operator of~\cite{ArzenoP7}. There the multiplicative part $\Dm$ anticommutes with the chirality $\gamma_5 = \operatorname{diag}(\lambda(n))$, so its spectrum is symmetric, and the partner of an eigenvector $\psi$ of energy $E$ is $\gamma_5\psi$ of energy $-E$. That partner is the exchange of the two parities of $\Omega(n)$; it is not related to the Goldbach problem. The conjugation that produces the Goldbach problem is a different one, the sign $n \mapsto -n$, and it requires the negative integers.
+
+\subsection{Definitions}
+
+Fix integers $X \ge 1$, $X_0 \ge 2$, $N \ge 1$ and a weight function $w : \mathbb{N} \to \mathbb{R}$. Let $I_X = \{ n \in \mathbb{Z} : 1 \le |n| \le X \}$. Throughout, $p, q, r$ denote primes $\ge X_0$ and $w_p = w(p)$. On $\mathbb{R}^{I_X}$ define the symmetric matrices
+\begin{itemize}
+  \item $A_{i,j} = w_p$ if $i$ and $j$ have the same sign and $|j| = p|i|$ or $|i| = p|j|$ for a prime $p \ge X_0$, and $0$ otherwise (two copies of $\Dm$);
+  \item $(T_N)_{i,j} = 1$ if $|i - j| = N$, and $0$ otherwise;
+  \item $C_{i,j} = 1$ if $j = -i$, and $0$ otherwise; \quad $\gamma_5 = \operatorname{diag}(\lambda(|n|))$,
+\end{itemize}
+and put $\mathcal{D}_N(g) = A + g\,T_N$. On $\{1,\dots,X\}$ let $A_+$ be the operator $\Dm$ of~\cite{ArzenoP7}, and
+\[
+  (S_N)_{i,j} = [\,|i - j| = N\,], \qquad (R_N)_{i,j} = [\,i + j = N\,] \qquad (1 \le i, j \le X),
+\]
+the shift and the reflection. For $N = 2$ the operator $A_+ + g\,S_2$ is the operator $\mathcal{D}(g)$ of~\cite{ArzenoP7}.
+
+\subsection{Statements}
+
+\begin{theorem}[Sign conjugation and the two channels]\label{thm:sectors}
+\begin{enumerate}
+  \item $C^2 = I$; $C$ commutes with $A$, $T_N$ and $\gamma_5$; and $A\gamma_5 + \gamma_5 A = 0$.
+  \item For $a, b \in \{1,\dots,X\}$: $(T_N)_{a,b} = 1$ if and only if $|a - b| = N$, and $(T_N)_{a,-b} = 1$ if and only if $a + b = N$.
+  \item Let $V_\pm = \{ f : f(-n) = \pm f(n) \}$. Both subspaces are invariant under $\mathcal{D}_N(g)$, and under the isometry $f \mapsto \sqrt{2}\, f|_{\{1,\dots,X\}}$ the restriction of $\mathcal{D}_N(g)$ to $V_\pm$ is $A_+ + g\,(S_N \pm R_N)$. Consequently, for every polynomial $P$,
+  \[
+    \Tr\!\big(C\, P(\mathcal{D}_N(g))\big) = \Tr P\big(A_+ + g(S_N + R_N)\big) - \Tr P\big(A_+ + g(S_N - R_N)\big).
+  \]
+\end{enumerate}
+\end{theorem}
+
+By item~(2), with $a = p$ and $b = q$ prime, the same-sign edges of $T_N$ carry the prime pairs of gap $N$ and the opposite-sign edges carry the Goldbach representations of $N$. We call the second family the \emph{Goldbach channel}.
+
+\begin{theorem}[Twisted cubic trace]\label{thm:trace}
+For all $X \ge 1$, $X_0 \ge 2$, $N \ge 1$, all weights $w$ and all $g \in \mathbb{R}$,
+\begin{equation}\label{eq:trace}
+  \Tr\!\big(C\,(A + g\,T_N)^3\big) = 6g\,G_1 + 12g^2\,G_2 + g^3\,G_3,
+\end{equation}
+where
+\begin{align}
+  G_1 &= \Tr(A_+^2 R_N) = \sum_{m \ge 1}\ \sum_{\substack{p \ne q,\ m(p+q) = N \\ pm \le X,\ qm \le X}} w_p w_q \big(1 + [\,pqm \le X\,]\big) \notag\\
+      &\quad\; +\; 2\!\!\sum_{\substack{i \ge 1,\ p \le q \\ i(1 + pq) = N,\ ipq \le X}}\!\! \big(2 - [\,p = q\,]\big)\, w_p w_q
+       \;+\; [\,2 \mid N,\ N \le 2X\,]\;\delta_w(N/2), \label{eq:G1}\\
+  G_2 &= \sum_{\substack{m \ge 1,\ p:\ m(p+1) = 2N \\ pm \le X}} w_p, \qquad\qquad
+  G_3 = [\,2 \mid N,\ N \le 2X\,]\,\big(2 + 6\,[\,3N \le 2X\,]\big). \label{eq:G23}
+\end{align}
+The first sum in~\eqref{eq:G1} is over ordered pairs $(p,q)$, and $\delta_w(u) = \sum_{p:\, pu \le X} w_p^2 + \sum_{p \mid u} w_p^2$.
+\end{theorem}
+
+The term $m = 1$ of the first sum is the weighted Goldbach sum of $N$; the terms $m > 1$ are the weighted Goldbach sums of the quotients $N/m$. If $X \le N$ the factor $1 + [pqm \le X]$ equals $1$, because $pq > p + q$ for distinct primes. In the twin case~\cite[Theorem~1.2]{ArzenoP7} the corresponding extra terms vanish for $X_0 \ge 6$ and the trace is linear in $g$; here they are present for every $X_0$.
+
+\begin{corollary}[Star part]\label{cor:star}
+Let $A^\star$ be the matrix that keeps only the entries of $A$ in the rows and columns of $\pm 1$. For $N \ge 3$, the coefficient of $g$ in $\Tr(C\,(A^\star + g\,T_N)^3)$ is
+\[
+  6 \sum_{\substack{p + q = N \\ X_0 \le p,\, q \le X}} w_p w_q ,
+\]
+the sum being over ordered pairs of primes, $p = q$ allowed. For positive weights it is nonzero if and only if $N$ is a sum of two primes in $[X_0, X]$.
+\end{corollary}
+
+\begin{remark}
+Corollary~\ref{cor:star} is the identity $\sum_{p+q=N} w_p w_q = \langle w, R_N w\rangle$ written with a trace. It is a restatement of the counting problem and carries no analytic content. The same holds for the spectral equivalence of the twin-prime conjecture in~\cite{ArzenoP7}.
+\end{remark}
+
+\begin{proposition}[Splitting of the Perron--Frobenius level]\label{prop:split}
+Let $w \equiv 1$ and $X \ge 2X_0$. Then $E = E_{\max}(A_+)$ is a simple eigenvalue of $A_+$, with a unit eigenvector $\psi \ge 0$ supported on the $X_0$-rough integers and $a := \psi(1) > 0$. On $I_X$ the eigenvalue $E$ of $A$ is double. For $g$ near $0$ the matrices $A_+ + g(S_N \pm R_N)$ have simple eigenvalues $E_\pm(g)$, analytic in $g$, with $E_\pm(0) = E$ and
+\begin{equation}\label{eq:split}
+  E_\pm'(0) = \langle\psi, S_N\psi\rangle \pm \langle\psi, R_N\psi\rangle, \qquad
+  E_+(g) - E_-(g) = 2g\,\langle\psi, R_N\psi\rangle + O(g^2).
+\end{equation}
+Moreover
+\begin{equation}\label{eq:bound}
+  \langle\psi, R_N\psi\rangle = \sum_{\substack{n + m = N \\ 1 \le n, m \le X}} \psi(n)\psi(m) \;\ge\; \frac{a^2}{E^2}\; r(N),
+\end{equation}
+where $r(N)$ is the number of ordered pairs of primes in $[X_0, X]$ with sum $N$.
+\end{proposition}
+
+\begin{remark}
+The left side of~\eqref{eq:bound} is positive as soon as $N$ is a sum of two $X_0$-rough integers $\le X$. Positivity of the splitting therefore does not detect a Goldbach representation; the bound is one-sided.
+\end{remark}
+
+\begin{proposition}[Balance law in the Goldbach channel]\label{prop:balance}
+Let $\{(\pm E_j, \psi_j, \gamma_5\psi_j)\}_{E_j > 0}$ be an orthonormal chiral eigenbasis of $A_+$ and $R_N^{\mathrm{diag}} = \tfrac12(R_N + \gamma_5 R_N \gamma_5)$. Then
+\[
+  \sum_{E_j > 0} E_j^2\, \langle\psi_j, R_N^{\mathrm{diag}}\psi_j\rangle = \tfrac12 \Tr(A_+^2 R_N) = \tfrac12\, G_1 .
+\]
+\end{proposition}
+
+\subsection{Related work}
+
+\emph{Sums and differences.} The joint treatment of $p + q = N$ and $q - p = 2$ goes back to Hardy and Littlewood~\cite{HardyLittlewood1923}.
+
+\emph{Odd characters.} Li and Liu~\cite{LiLiu2026b} give a conditional proof of the binary Goldbach conjecture in which, in their words, ``odd Dirichlet characters modulo $N$ give an exact projection of a smoothed Goldbach correlation'', and from the residual they build a compact self-adjoint operator of Hilbert--Schmidt type. The parity $\chi(-1) = -1$ is the character-side form of the sign conjugation used here: for $n, m$ coprime to $N$, $\sum_{\chi} \chi(-1)\chi(n)\overline{\chi}(m) = \varphi(N)\,[\,n \equiv -m \bmod N\,]$. We do not use their operator, and our statements are of a much more elementary kind.
+
+\emph{Physical models.} Sanchis-Lozano, Barbero and Navarro-Salas~\cite{SanchisLozano2012}, motivated by the Goldbach conjecture, reconstruct a scalar field as a product of two fermion fields whose Fourier modes are the primes. The chirality $\gamma_5 = \operatorname{diag}(\lambda(n))$ is the operator $(-1)^F$ of the primon gas of Julia~\cite{Julia1990} and Spector~\cite{Spector1990}.
+
+\emph{Graphs.} Helfgott and Radziwi\l\l~\cite{HelfgottRadziwill2021} prove that a graph joining $n$ to $n \pm p$ for $p \mid n$ is a strong local expander almost everywhere, and apply this to the Liouville function. Das, Ghosh, Ghosh and Sen~\cite{DasGhosh2016} show that the Goldbach conjecture is equivalent to the connectedness of certain ``Goldbach graphs''.
+
+We did not find Theorem~\ref{thm:trace}, Proposition~\ref{prop:split} or the numerical results of Sections~\ref{sec:pf} and~\ref{sec:mode} in these sources. The search was limited to the works listed.
+
+\section{Proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sectors}]
+(1) The entries of $A$, $T_N$ and $\gamma_5$ are unchanged under $(i,j) \mapsto (-i,-j)$, which is the statement that they commute with $C$. The anticommutation $A\gamma_5 + \gamma_5 A = 0$ holds because $\lambda(pn) = -\lambda(n)$, as in~\cite{ArzenoP7}.
+(2) is the definition of $T_N$ with $j = b$ and $j = -b$.
+(3) The subspaces $V_\pm$ are the eigenspaces of $C$, hence invariant. Let $f \in V_\pm$ and $1 \le n \le X$. Then $(T_N f)(n) = f(n+N) + f(n-N)$, where a term is omitted if its argument is $0$ or has absolute value $> X$. If $n > N$ the second term is a shift term. If $n < N$ it equals $\pm f(N - n)$, which is the reflection term with the sign of the sector. Hence $(T_N f)|_{>0} = (S_N \pm R_N)(f|_{>0})$. Since $A$ preserves the sign, $(Af)|_{>0} = A_+ (f|_{>0})$. The trace formula follows because $C = \pm 1$ on $V_\pm$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:trace}]
+Since $C$ commutes with $A$ and $T_N$, cyclicity of the trace gives $\Tr(C\,XYZ) = \Tr(C\,YZX)$ for $X, Y, Z \in \{A, T_N\}$, so
+\[
+  \Tr\!\big(C(A + gT_N)^3\big) = \Tr(CA^3) + 3g\,\Tr(CA^2T_N) + 3g^2\,\Tr(CAT_N^2) + g^3\,\Tr(CT_N^3),
+\]
+and $\Tr(CM) = \sum_{n \in I_X} M_{n,-n}$ for every matrix $M$. As $A$ preserves the sign, $\Tr(CA^3) = 0$.
+
+\emph{Linear term.} $(A^2T_N)_{n,-n} = \sum_b (A^2)_{n,b}(T_N)_{b,-n}$, where $b$ has the sign of $n$ and $|b + n| = N$. For $n > 0$ this forces $b = N - n$, so $\Tr(CA^2T_N) = 2\Tr(A_+^2R_N) = 2\sum_{i+j=N}(A_+^2)_{i,j}$. The entry $(A_+^2)_{i,j}$ is the weighted number of common neighbours of $i$ and $j$. For $i = j = N/2$ it equals $\delta_w(N/2)$. For $i \ne j$ a common neighbour $k$ is of one of the following types. Either $i = pm$ and $j = qm$ with $p \ne q$, and then $k = m$ or $k = pqm$ (the latter if $pqm \le X$); this gives $w_pw_q(1 + [pqm \le X])$. Or $j = pq\,i$, and then $k = pi$ or $k = qi$, which coincide when $p = q$; this gives $(2 - [p = q])w_pw_q$, and the same for $i = pq\,j$. The two types exclude each other and the primes are determined by the ratio $i/j$, so the three contributions add up to~\eqref{eq:G1}.
+
+\emph{Quadratic term.} $(AT_N^2)_{n,-n} = \sum_a A_{n,a}(T_N^2)_{a,-n}$ with $a$ of the sign of $n$. For $a, n > 0$ the only two-step path from $a$ to $-n$ is $a \to a - N \to a - 2N$, which requires $a + n = 2N$; the middle vertex $a - N = (a - n)/2$ is nonzero because $A_{n,n} = 0$, and it lies in $I_X$. Hence $\Tr(CAT_N^2) = 2\sum_{a + n = 2N}(A_+)_{n,a}$. An edge $\{m, pm\}$ of $A_+$ has $m + pm = 2N$ exactly when $m(p+1) = 2N$, and it is counted for both orders, so $\Tr(CAT_N^2) = 4G_2$.
+
+\emph{Cubic term.} $(T_N^3)_{n,-n}$ counts the sign sequences $(\epsilon_1,\epsilon_2,\epsilon_3)$ with $n + (\epsilon_1 + \epsilon_2 + \epsilon_3)N = -n$ whose partial sums stay in $I_X$. The sum of the signs is $\pm1$ or $\pm3$, so $n = \pm N/2$ or $n = \pm 3N/2$. From $n = N/2$ there are three paths, $N/2 \to -N/2 \to N/2 \to -N/2$ and two that pass through $\pm 3N/2$; from $n = 3N/2$ there is one. The paths through $\pm 3N/2$ exist only if $3N/2 \le X$. Counting both signs of $n$ gives $G_3$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:star}]
+The proof of the linear term applies verbatim to $A^\star$, with $\Tr(C(A^\star)^2T_N) = 2\sum_{i+j=N}((A_+^\star)^2)_{i,j}$. The nonzero entries of $(A_+^\star)^2$ are $((A_+^\star)^2)_{p,q} = w_pw_q$ for primes $p, q \in [X_0, X]$ (including $p = q$) and the entry at $(1,1)$, which enters only when $N = 2$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:split}]
+The connected component of $1$ in the graph of $A_+$ consists of the $X_0$-rough integers $\le X$, and by the Perron--Frobenius theorem its largest eigenvalue is simple with a positive eigenvector. Any other component consists of the multiples $kr \le X$ of an integer $k > 1$ whose prime factors are $< X_0$, with $r$ rough; it is isomorphic to the subgraph induced on the rough integers $\le X/k$. This subgraph is proper, because for $X \ge 2X_0$ there is a prime in $(X/2, X]$ and it is $\ge X_0$; hence its largest eigenvalue is strictly smaller. So $E$ is simple for $A_+$ and double for $A$. Simple eigenvalues of a symmetric matrix depending linearly on $g$ are analytic in $g$, with derivative $\langle\psi, (S_N \pm R_N)\psi\rangle$ at $g = 0$; with Theorem~\ref{thm:sectors}(3) this gives~\eqref{eq:split}. For~\eqref{eq:bound}, all terms of the sum are nonnegative, and for a prime $p \in [X_0, X]$ the eigenvalue equation $E\psi(p) = \psi(1) + \sum_{q:\, pq \le X}\psi(pq)$ gives $\psi(p) \ge a/E$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:balance}]
+$\Tr(A_+^2R_N) = \sum_\alpha E_\alpha^2\langle\psi_\alpha, R_N\psi_\alpha\rangle$ over an orthonormal eigenbasis. The zero modes do not contribute, and the two members $\psi_j$, $\gamma_5\psi_j$ of a chiral pair contribute
+\[
+  E_j^2\big(\langle\psi_j, R_N\psi_j\rangle + \langle\psi_j, \gamma_5R_N\gamma_5\psi_j\rangle\big) = 2E_j^2\,\langle\psi_j, R_N^{\mathrm{diag}}\psi_j\rangle . \qedhere
+\]
+\end{proof}
+
+\paragraph{Exact check.} The script \texttt{canal\_goldbach\_teoremas.py} builds the integer matrices $A$, $T_N$, $C$, $\gamma_5$ with random integer weights and verifies Theorem~\ref{thm:sectors}, the three coefficients of~\eqref{eq:trace} against~\eqref{eq:G1}--\eqref{eq:G23}, Corollary~\ref{cor:star}, and~\eqref{eq:split}--\eqref{eq:bound}, on twelve parameter sets ($60 \le X \le 400$, $X_0 \in \{2,3,5,7,11\}$, $60 \le N \le 256$, including odd $N$, $X < N$ and $X \ge 3N/2$). The trace coefficients agree exactly.
+
+\section{Perron--Frobenius Amplification in the Goldbach Channel}\label{sec:pf}
+
+From here on $w \equiv 1$, $X_0 = 7$ and $X = N$. As in~\cite[Section~4]{ArzenoP7}, call a pair $\{n, m\}$ with $n + m = N$ a $PP$ pair if both are primes $\ge X_0$ and an $EE$ pair if both are products of two primes $\ge X_0$. In $E_{\max}^2\langle\psi, R_N\psi\rangle$ the pair $\{n, m\}$ carries the weight $2E_{\max}^2\psi(n)\psi(m)$ (a pair with $n = m$ counts as half a pair). The normalized ratio is
+\[
+  c(N) = \frac{\text{mean weight of a } PP \text{ pair}}{\text{mean weight of an } EE \text{ pair}} \cdot \frac{1}{\pi^*(N)}, \qquad \pi^*(N) = \pi(N) - 3 .
+\]
+The Perron--Frobenius vector does not depend on the channel; only the set of pairs changes. We use the two computations of~\cite[Section~4.2]{ArzenoP7}: the exact eigenvector on the $X_0$-rough integers up to $10^8$, and the first-order form $\psi(n) = a\,U(n)E_{\max}^{-\Omega(n)}$ beyond, for which $c(N) \approx \langle U(p)U(q)\rangle_{PP}/\langle U(e)U(e')\rangle_{EE}$. No error bound is proved for the first-order form. In the Goldbach channel its relative error in $c(N)$ against the exact eigenvector is $2.85 \times 10^{-4}$ at $N = 16\,000$, $9.28 \times 10^{-5}$ at $10^5$, $1.36 \times 10^{-5}$ at $10^6$, $1.65 \times 10^{-6}$ at $10^7$ and $2.01 \times 10^{-7}$ at $10^8$. For $N \ge 10^9$ a segmented sieve enumerates the pairs $(n, N - n)$ with $n \le N/2$; the pair counts are exact.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Goldbach channel for $N = X$ ($X_0 = 7$, unit weights). ``Exact'' and ``first order'' are $c(N)$ from the exact eigenvector and from the first-order form; the last column is the twin channel at the same $X$ (exact up to $10^8$, first order beyond). $\langle UU\rangle_{EE}$ is the first-order average over $EE$ pairs. The pair counts are exact in every row.}
+\label{tab:c}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$N$ & $\pi^*(N)$ & $\#PP$ & $\#EE$ & $\langle UU\rangle_{EE}$ & $c(N)$ exact & $c(N)$ first order & twin channel \\
+\midrule
+$16\,000$ & $1\,859$ & $191$ & $211$ & $4.9210$ & $0.203760$ & $0.203818$ & $0.208935$ \\
+$10^{5}$ & $9\,589$ & $810$ & $1\,439$ & $4.6757$ & $0.214085$ & $0.214105$ & $0.215414$ \\
+$10^{6}$ & $78\,495$ & $5\,402$ & $13\,924$ & $4.4979$ & $0.222359$ & $0.222362$ & $0.222650$ \\
+$10^{7}$ & $664\,576$ & $38\,807$ & $127\,381$ & $4.4074$ & $0.226892$ & $0.226892$ & $0.227047$ \\
+$10^{8}$ & $5\,761\,452$ & $291\,400$ & $1\,144\,789$ & $4.3494$ & $0.229916$ & $0.229916$ & $0.229926$ \\
+$10^{9}$ & $50\,847\,531$ & $2\,274\,205$ & $10\,283\,870$ & $4.3112$ & --- & $0.231953$ & $0.231931$ \\
+$10^{10}$ & $455\,052\,508$ & $18\,200\,488$ & $92\,500\,995$ & $4.2841$ & --- & $0.233422$ & $0.233406$ \\
+$10^{11}$ & $4\,118\,054\,810$ & $149\,091\,160$ & $835\,259\,380$ & $4.2635$ & --- & $0.234547$ & $0.234533$ \\
+$10^{12}$ & $37\,607\,912\,015$ & $1\,243\,722\,370$ & $7\,574\,373\,221$ & $4.2474$ & --- & $0.235436$ & $0.235425$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The case $N = 10^k$ (Table~\ref{tab:c}).} The amplification is present at every scale and $c(N)$ rises from $0.2038$ at $N = 16\,000$ to $0.235436$ at $N = 10^{12}$. From $10^8$ on it agrees with the twin channel to within $10^{-4}$ in relative terms. At $N = 10^{12}$ one $PP$ pair outweighs one $EE$ pair by a factor $8.85 \times 10^9$, there are $6.09$ $EE$ pairs for each $PP$ pair, and the total $EE$ weight is $6.9 \times 10^{-10}$ of the total $PP$ weight. For $N = 10^5, \dots, 10^{12}$ the count $\#PP$ equals the number of Goldbach partitions of $10^k$ in OEIS A065577~\cite{OEISA065577}; no correction is needed because $10^k - 3$ is composite for $5 \le k \le 12$ and $10^k - 5$ is divisible by $5$.
+
+\paragraph{Dependence on $N$ (Table~\ref{tab:N}).} The powers of $10$ have no prime factor $\ge X_0$. For the primorial $N = 31\# = 200\,560\,490\,130$ the ratio is $c = 0.239487$, which is $2.0\%$ above the twin channel at the same $X$. For $N = 2p$ with $p = 10^{11} + 3$ prime it is $0.234837$, and for $N = 2^{40}$ it is $0.235469$; both are within $6 \times 10^{-5}$ (relative) of the twin channel. A possible reason, which we neither prove nor test separately: if a prime $q \ge X_0$ divides both $N$ and $e$ then it divides $N - e$, so the $EE$ pairs in which $e$ has such a factor are $q$ times the Goldbach pairs of $N/q$, and the distribution of the least prime factors over the $EE$ pairs depends on the factorization of $N$. At $N \approx 16\,000$ the three values in Table~\ref{tab:N} scatter by $\pm 3.5\%$ with a few hundred $EE$ pairs each, and no dependence on $N$ can be read there.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Dependence of $c(N)$ on the factorization of $N$ ($X = N$, $X_0 = 7$, unit weights). In the first three rows $c(N)$ and the twin value come from the exact eigenvector, in the last three from the first-order form; $\langle UU\rangle_{EE}$ is the first-order average in every row. The half-integer counts come from the pair $n = m = N/2$.}
+\label{tab:N}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$N$ & $\#PP$ & $\#EE$ & $\langle UU\rangle_{EE}$ & $c(N)$ & twin channel at $X = N$ \\
+\midrule
+$2^{14} = 16\,384$ & $150$ & $167$ & $4.9516$ & $0.202557$ & $0.209010$ \\
+$2 \cdot 3 \cdot 5 \cdot 7^2 \cdot 11 = 16\,170$ & $517$ & $473$ & $5.0053$ & $0.200338$ & $0.208846$ \\
+$2 \cdot 8191 = 16\,382$ & $140.5$ & $177$ & $4.6788$ & $0.214799$ & $0.209010$ \\
+\midrule
+$2\,(10^{11} + 3) = 200\,000\,000\,006$ & $211\,412\,737.5$ & $1\,216\,004\,088$ & $4.2583$ & $0.234837$ & $0.234823$ \\
+$31\# = 200\,560\,490\,130$ & $1\,043\,468\,386$ & $3\,842\,546\,964$ & $4.1756$ & $0.239487$ & $0.234824$ \\
+$2^{40} = 1\,099\,511\,627\,776$ & $1\,018\,369\,893$ & $6\,221\,522\,861$ & $4.2468$ & $0.235469$ & $0.235458$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_paper14_canal_goldbach.png}
+\caption{(a)~Normalized ratio $c$ against $X = N$ in the twin channel (circles) and in the Goldbach channel for $N = 10^k$ (squares), with the three other values of $N$ from Table~\ref{tab:N} (open diamonds); the dashed line is the star-graph value $1/4$. (b)~The Perron--Frobenius value $E_{\max}^2\langle\psi, R_N^{\mathrm{diag}}\psi\rangle$ minus the number of Goldbach pairs of $N$, from the exact eigenvector (Table~\ref{tab:mode}). Generated by \texttt{fig\_paper14\_canal\_goldbach.py}.}
+\label{fig:canal}
+\end{figure}
+
+\section{The Perron--Frobenius Mode and the Goldbach Pairs of $N$}\label{sec:mode}
+
+By Proposition~\ref{prop:balance} and Theorem~\ref{thm:trace}, the sum over all positive modes of $E_j^2\langle\psi_j, R_N^{\mathrm{diag}}\psi_j\rangle$ is $\tfrac12 G_1$. For $X = N$ and unit weights this is the number of unordered Goldbach pairs of $N$ with primes $\ge 7$, plus the corresponding numbers for the quotients $N/m$, plus the two remaining terms of~\eqref{eq:G1}. Table~\ref{tab:mode} shows how this total is distributed. In the twin channel the Perron--Frobenius mode carries $99.3\%$ of the total ($X = 2\,000$, $X_0 = 5$; \cite[Figure~1(a) and Table~3]{ArzenoP7}). In the Goldbach channel it carries between $28\%$ and $48\%$ for the five values of $N$ in the upper part of the table, and its value is the number of Goldbach pairs of $N$ itself plus a number between $0.5$ and $1.3$. The remaining modes carry the pairs of the quotients.
+
+For larger $N$ the full spectrum is out of reach, but the Perron--Frobenius value is available from the exact eigenvector (lower part of Table~\ref{tab:mode}). For every $N \le 10^8$ tested,
+\[
+  E_{\max}^2\,\langle\psi, R_N^{\mathrm{diag}}\psi\rangle = \#\{\text{Goldbach pairs of } N\} + \varepsilon(N), \qquad 0.5 < \varepsilon(N) < 2.4,
+\]
+and $\varepsilon$ tends to increase with $N$ (Figure~\ref{fig:canal}(b)). The argument of~\eqref{eq:bound} gives the lower side rigorously, because prime pairs have equal parity: $E_{\max}^2\langle\psi, R_N^{\mathrm{diag}}\psi\rangle \ge 2a^2\cdot\#\{\text{pairs}\}$, and $2a^2 = 0.9999985$ at $N = 10^8$. We do not prove the upper side. The full quadratic form $\langle\psi, R_N\psi\rangle$, which governs the splitting~\eqref{eq:split}, also contains the pairs of opposite parity; they add $12\%$ at $N = 16\,000$ and $0.35\%$ at $N = 10^8$.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{The Perron--Frobenius mode in the Goldbach channel ($X = N$, $X_0 = 7$, unit weights). Upper part: the full balance $\tfrac12 G_1$ of Proposition~\ref{prop:balance} and its parts according to~\eqref{eq:G1} (pairs of $N$, pairs of the quotients $N/m$, terms with $N/i - 1 = pq$, diagonal term), against the Perron--Frobenius mode and the sum of all other modes. Only $N = 2\,000$ was fixed in advance; the other four values were added to check that the first was not accidental. Lower part: exact eigenvector; $PP$ and $EE$ are the parts of $E_{\max}^2\langle\psi, R_N\psi\rangle$ from prime pairs and semiprime pairs, ``diag'' is $E_{\max}^2\langle\psi, R_N^{\mathrm{diag}}\psi\rangle$, ``full'' is $E_{\max}^2\langle\psi, R_N\psi\rangle$.}
+\label{tab:mode}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$N$ & total $\tfrac12 G_1$ & pairs of $N$ & pairs of $N/m$ & $pq + 1$ & diagonal & PF mode & other modes \\
+\midrule
+$600$ & $111$ & $32$ & $74$ & $5$ & $0$ & $32.843$ & $78.157$ \\
+$1\,000$ & $68$ & $27$ & $40$ & $1$ & $0$ & $27.526$ & $40.474$ \\
+$2\,000$ & $121$ & $36$ & $84$ & $1$ & $0$ & $36.804$ & $84.196$ \\
+$2\,310$ & $241$ & $114$ & $122$ & $4$ & $1$ & $115.303$ & $125.697$ \\
+$3\,000$ & $372$ & $104$ & $261$ & $7$ & $0$ & $105.144$ & $266.856$ \\
+\midrule
+$N$ & pairs of $N$ & $PP$ & $EE$ & diag & diag $-$ pairs & full & $2a^2\cdot$pairs \\
+\midrule
+$16\,000$ & $191$ & $191.088$ & $0.557$ & $192.028$ & $1.028$ & $214.38$ & $190.479$ \\
+$10^{5}$ & $810$ & $810.398$ & $0.701$ & $811.644$ & $1.644$ & $861.19$ & $809.490$ \\
+$10^{6}$ & $5\,402$ & $5\,402.394$ & $0.798$ & $5\,403.903$ & $1.903$ & $5\,538.23$ & $5\,401.519$ \\
+$10^{7}$ & $38\,807$ & $38\,807.217$ & $0.845$ & $38\,808.880$ & $1.880$ & $39\,175.75$ & $38\,806.547$ \\
+$10^{8}$ & $291\,400$ & $291\,400.591$ & $0.864$ & $291\,402.341$ & $2.341$ & $292\,419.97$ & $291\,399.576$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{What Is and Is Not Established}
+
+\begin{itemize}
+  \item Theorems~\ref{thm:sectors} and~\ref{thm:trace}, Corollary~\ref{cor:star} and Propositions~\ref{prop:split} and~\ref{prop:balance} are proved above. They are elementary, they were checked in exact arithmetic, and they are not formalized in Lean.
+  \item The trace identities count Goldbach representations; they do not produce them. Corollary~\ref{cor:star} is a restatement of the Goldbach convolution.
+  \item The values of $c(N)$ for $N \ge 10^9$ rest on the first-order form of the Perron--Frobenius vector, for which no error bound is proved; its error is measured only up to $10^8$.
+  \item The statements that $c(N)$ tends to $1/4$, that it depends on the factorization of $N$ in the way suggested in Section~\ref{sec:pf}, and that $\varepsilon(N)$ stays bounded or grows slowly are numerical observations.
+\end{itemize}
+
+\paragraph{Reproducibility.}
+\begin{itemize}
+  \item \texttt{canal\_goldbach\_teoremas.py} checks the statements of Section~1.
+  \item \texttt{dirac\_pf\_goldbach.py}, which imports \texttt{dirac\_conjugacao\_goldbach.py}, produces the upper part of Table~\ref{tab:mode} and the values of $c(N)$ in the first three rows of Table~\ref{tab:N}.
+  \item \texttt{canal\_goldbach\_pf.py} produces the lower part of Table~\ref{tab:mode}.
+  \item \texttt{dirac\_pf\_grande.py} and \texttt{dirac\_pf\_crivo.cpp}, which also accompany~\cite{ArzenoP7}, produce Table~\ref{tab:c} and the remaining entries of Table~\ref{tab:N}. The sieve takes $9$~min~$22$~s for $N = 10^{12}$, both channels, on $14$ threads of an Intel i9-9900K.
+  \item \texttt{fig\_paper14\_canal\_goldbach.py} draws Figure~\ref{fig:canal}.
+\end{itemize}
+
+\begin{thebibliography}{99}
+
+\bibitem{ArzenoP7}
+L.~Arzeno, \emph{A Discrete Twin-Prime Dirac Operator: Exact Liouville Chirality, Cubic Spectral Isolation of Twin Primes, and Perron--Frobenius Amplification over Semiprimes}, Zenodo preprint, version~2.1 (2026), \href{https://doi.org/10.5281/zenodo.24808317}{doi:10.5281/zenodo.24808317}.
+
+\bibitem{Chen1973}
+J.~R.~Chen, \emph{On the representation of a large even integer as the sum of a prime and the product of at most two primes}, Sci.\ Sinica \textbf{16} (1973), 157--176.
+
+\bibitem{DasGhosh2016}
+S.~Das, P.~Ghosh, S.~Ghosh and S.~Sen, \emph{Oriented bipartite graphs and the Goldbach graph}, arXiv:1611.10259 (2016).
+
+\bibitem{HardyLittlewood1923}
+G.~H.~Hardy and J.~E.~Littlewood, \emph{Some problems of `Partitio numerorum'; III: On the expression of a number as a sum of primes}, Acta Math.\ \textbf{44} (1923), 1--70.
+
+\bibitem{HelfgottRadziwill2021}
+H.~A.~Helfgott and M.~Radziwi\l\l, \emph{Expansion, divisibility and parity}, arXiv:2103.06853 (2021).
+
+\bibitem{Julia1990}
+B.~Julia, \emph{Statistical theory of numbers}, in: Number Theory and Physics, Springer Proc.\ Phys.\ \textbf{47} (1990), 276--293.
+
+\bibitem{LiLiu2026}
+J.~Li and J.~Liu, \emph{Theorem $(1 + 1.9)$ on the Goldbach conjecture}, arXiv:2606.05224 (2026).
+
+\bibitem{LiLiu2026b}
+J.~Li and J.~Liu, \emph{A conditional proof of the Goldbach conjecture}, preprint (2026).
+
+\bibitem{OEISA065577}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, sequence A065577 (number of Goldbach partitions of $10^n$), \url{https://oeis.org/A065577}.
+
+\bibitem{SanchisLozano2012}
+M.-A.~Sanchis-Lozano, J.~F.~Barbero~G.\ and J.~Navarro-Salas, \emph{Prime numbers, quantum field theory and the Goldbach conjecture}, arXiv:1201.6541 (2012).
+
+\bibitem{Spector1990}
+D.~Spector, \emph{Supersymmetry and the M\"obius inversion function}, Comm.\ Math.\ Phys.\ \textbf{127} (1990), 239--252.
+
+\end{thebibliography}
+
+\end{document}
